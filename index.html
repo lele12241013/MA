@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nossa História ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #ff6b9d;
+      --dark-pink: #e0447a;
+      --bg: #0d0d0d;
+      --card: #1a1a1a;
+      --card2: #222222;
+      --text: #f0f0f0;
+      --muted: #aaa;
+      --green: #1db954;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 50%, #3a0a1e 0%, #0d0d0d 70%);
+      z-index: 0;
+    }
+
+    /* floating hearts */
+    .hearts { position: absolute; inset: 0; overflow: hidden; z-index: 1; pointer-events: none; }
+    .heart {
+      position: absolute;
+      font-size: 1.4rem;
+      opacity: 0;
+      animation: floatUp 8s ease-in infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1.1); opacity: 0; }
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      background: linear-gradient(135deg, #ff6b9d, #ffb347);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .since-badge {
+      margin-top: 1.5rem;
+      display: inline-block;
+      padding: .5rem 1.5rem;
+      border: 1px solid var(--pink);
+      border-radius: 50px;
+      font-size: .9rem;
+      color: var(--pink);
+      letter-spacing: 2px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      z-index: 2;
+      font-size: .8rem;
+      color: var(--muted);
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: var(--pink);
+      margin: .6rem auto 0;
+      border-radius: 2px;
+    }
+
+    /* ─── SPOTIFY-STYLE PLAYER ─── */
+    .music-section { max-width: 520px !important; }
+
+    /* capa / vídeo com legenda sobreposta */
+    .sp-cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 16px 48px rgba(0,0,0,.6);
+      margin-bottom: 1.6rem;
+      position: relative;
+    }
+    #music-video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    /* WebVTT nativo: estilo via CSS ::cue */
+    ::cue {
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background-color: rgba(0,0,0,0.55);
+      text-shadow: 0 1px 4px rgba(0,0,0,.9);
+      line-height: 1.5;
+    }
+    /* fallback overlay (caso ::cue não funcione no browser) */
+    #subtitle-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 0 12px;
+      background: linear-gradient(transparent, rgba(0,0,0,.55));
+      min-height: 60px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    #subtitle-text {
+      display: block;
+      color: #fff;
+      font-size: clamp(.95rem, 2.8vw, 1.15rem);
+      font-weight: 700;
+      text-shadow: 0 1px 6px rgba(0,0,0,.9), 0 0 2px #000;
+      line-height: 1.5;
+      padding: 0 1rem;
+      min-height: 1.5em;
+    }
+
+    /* info: título + like */
+    .sp-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+    }
+    .sp-info-text .sp-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .sp-info-text .sp-artist {
+      font-size: .9rem;
+      color: var(--muted);
+      margin-top: .15rem;
+    }
+    .sp-like {
+      background: none; border: none;
+      font-size: 1.6rem;
+      color: var(--pink);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* barra de progresso */
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: #3a3a3a;
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      border-radius: 2px;
+      transition: width .25s linear;
+      position: relative;
+    }
+    .progress-fill::after {
+      content: '';
+      position: absolute;
+      right: -6px; top: 50%;
+      transform: translateY(-50%);
+      width: 12px; height: 12px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0; transition: opacity .2s;
+    }
+    .progress-bar:hover .progress-fill { background: var(--pink); }
+    .progress-bar:hover .progress-fill::after { opacity: 1; }
+    .time-row {
+      display: flex; justify-content: space-between;
+      font-size: .72rem; color: var(--muted);
+      margin-top: .4rem;
+    }
+
+    /* controles principais */
+    .sp-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.4rem;
+    }
+    .ctrl-btn {
+      background: none; border: none;
+      color: var(--muted);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: color .2s, transform .15s;
+      padding: .3rem;
+    }
+    .ctrl-btn:hover { color: var(--text); transform: scale(1.12); }
+    .ctrl-btn.active-ctrl { color: var(--pink) !important; }
+    .ctrl-btn.play-btn {
+      background: #fff;
+      color: #000;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(255,255,255,.15);
+      flex-shrink: 0;
+    }
+    .ctrl-btn.play-btn:hover { background: #e0e0e0; transform: scale(1.06); }
+
+    /* volume */
+    .sp-volume {
+      display: flex; align-items: center;
+      gap: .7rem;
+      margin-top: 1.4rem;
+    }
+    .sp-volume svg, .sp-volume span { color: var(--muted); font-size: .95rem; flex-shrink: 0; }
+    .sp-volume input[type=range] {
+      flex: 1; height: 4px;
+      accent-color: var(--pink); cursor: pointer;
+    }
+
+    /* ── LYRICS ── */
+    .lyrics-section { max-width: 520px !important; padding-top: 0 !important; }
+
+    .lyrics-card {
+      border-radius: 16px;
+      padding: 1.5rem 1.5rem 2rem;
+      background: var(--card);
+      position: relative;
+      overflow: hidden;
+    }
+    .lyrics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.4rem;
+    }
+    .lyrics-header span { font-size: .78rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+    .lyrics-edit-btn {
+      background: none; border: none;
+      color: #555; cursor: pointer;
+      font-size: .78rem; font-family: 'Poppins', sans-serif;
+      transition: color .2s;
+    }
+    .lyrics-edit-btn:hover { color: var(--pink); }
+
+    /* offset sync bar */
+    .lyrics-sync {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      margin-bottom: 1.2rem;
+      background: #111;
+      border-radius: 10px;
+      padding: .5rem .8rem;
+    }
+    .lyrics-sync span { font-size: .72rem; color: var(--muted); flex: 1; text-align: center; }
+    .sync-btn {
+      background: #2a2a2a;
+      border: none;
+      color: var(--text);
+      border-radius: 6px;
+      padding: .25rem .55rem;
+      font-size: .78rem;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: background .15s;
+    }
+    .sync-btn:hover { background: var(--pink); color: #fff; }
+
+    #lyrics-display {
+      max-height: 420px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    #lyrics-display::-webkit-scrollbar { width: 0; }
+
+    .lyrics-line {
+      padding: .35rem 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2e2e2e;
+      line-height: 1.5;
+      transition: color .3s, font-size .2s;
+    }
+    .lyrics-line.past  { color: #555; font-size: 1.1rem; font-weight: 400; }
+    .lyrics-line.active {
+      color: #fff;
+      font-size: 1.45rem;
+    }
+    .lyrics-empty {
+      color: #3a3a3a;
+      font-size: .9rem;
+      font-style: italic;
+    }
+
+    /* ── LYRICS MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.88);
+      z-index: 500;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--card2);
+      border-radius: 16px;
+      padding: 1.5rem;
+      width: min(92vw, 520px);
+      display: flex; flex-direction: column; gap: .9rem;
+      box-shadow: 0 10px 50px rgba(0,0,0,.7);
+    }
+    .modal-box h3 { font-size: .95rem; color: var(--pink); margin: 0; }
+    .modal-hint { font-size: .75rem; color: #666; line-height: 1.6; }
+    .modal-box textarea {
+      min-height: 280px;
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'Courier New', monospace;
+      font-size: .82rem;
+      padding: .8rem;
+      resize: vertical;
+      line-height: 1.8;
+    }
+    .modal-box textarea:focus { outline: none; border-color: var(--pink); }
+    .modal-actions { display: flex; gap: .8rem; justify-content: flex-end; }
+    .modal-actions button {
+      padding: .45rem 1.1rem;
+      border-radius: 8px; border: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: .85rem;
+    }
+    .btn-cancel { background: #2a2a2a; color: var(--muted); }
+    .btn-cancel:hover { background: #333; }
+    .btn-save { background: var(--pink); color: #fff; }
+    .btn-save:hover { background: var(--dark-pink); }
+
+    /* ─── TEXT SECTION ─── */
+    .message-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .message-card::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: var(--pink);
+      opacity: .08;
+      position: absolute;
+      top: -1rem;
+      left: 1rem;
+      line-height: 1;
+    }
+    .message-card p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #ddd;
+      position: relative;
+      z-index: 1;
+    }
+    .message-card .author {
+      margin-top: 1rem;
+      font-size: .85rem;
+      color: var(--pink);
+      text-align: right;
+      font-style: italic;
+    }
+
+    .edit-btn {
+      position: absolute;
+      top: .8rem;
+      right: .8rem;
+      background: none;
+      border: none;
+      color: #555;
+      cursor: pointer;
+      font-size: .85rem;
+      z-index: 2;
+    }
+    .edit-btn:hover { color: var(--pink); }
+
+    .editable-text {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ddd;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      font-family: 'Poppins', sans-serif;
+      resize: none;
+    }
+
+    .add-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      width: 100%;
+      padding: 1rem;
+      border: 1px dashed #444;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: .9rem;
+      transition: border-color .2s, color .2s;
+    }
+    .add-card-btn:hover { border-color: var(--pink); color: var(--pink); }
+
+    /* ─── PHOTOS ─── */
+    .gallery {
+      columns: 2;
+      gap: 1rem;
+    }
+    @media (min-width: 600px) { .gallery { columns: 3; } }
+
+    .gallery-item {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      border-radius: 12px;
+      transition: transform .3s;
+    }
+    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item .remove-photo {
+      position: absolute;
+      top: .4rem;
+      right: .4rem;
+      background: rgba(0,0,0,.6);
+      border: none;
+      color: #fff;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+      font-size: .7rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .remove-photo { display: flex; }
+
+    .add-photo-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      width: 100%;
+      padding: 2rem 1rem;
+      border: 1px dashed #444;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: .85rem;
+      transition: border-color .2s, color .2s;
+      margin-top: 1rem;
+    }
+    .add-photo-btn:hover { border-color: var(--pink); color: var(--pink); }
+    .add-photo-btn span { font-size: 2rem; }
+    #photo-upload { display: none; }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 0 60px rgba(255,107,157,.2);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ─── COUNTER ─── */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 1.2rem;
+      text-align: center;
+    }
+    .counter-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.5rem 1rem;
+    }
+    .counter-box .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--pink);
+      font-weight: 700;
+    }
+    .counter-box .label { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 3rem 1rem;
+      font-size: .85rem;
+      color: #555;
+    }
+    footer span { color: var(--pink); }
+
+    /* ─── SETTINGS PANEL ─── */
+    .settings-fab {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(255,107,157,.5);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .2s;
+    }
+    .settings-fab:hover { transform: rotate(30deg) scale(1.1); }
+
+    .settings-panel {
+      position: fixed;
+      bottom: 5rem;
+      right: 1.5rem;
+      width: 260px;
+      background: var(--card2);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 8px 40px rgba(0,0,0,.5);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      gap: .8rem;
+    }
+    .settings-panel.open { display: flex; }
+    .settings-panel label {
+      font-size: .82rem;
+      color: var(--muted);
+      margin-bottom: .2rem;
+      display: block;
+    }
+    .settings-panel input[type=text],
+    .settings-panel input[type=date] {
+      width: 100%;
+      background: #2a2a2a;
+      border: 1px solid #444;
+      border-radius: 8px;
+      color: var(--text);
+      padding: .4rem .7rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: .85rem;
+    }
+    .settings-panel input:focus { outline: none; border-color: var(--pink); }
+    .save-settings-btn {
+      padding: .5rem;
+      background: var(--pink);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: .85rem;
+    }
+    .save-settings-btn:hover { background: var(--dark-pink); }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--pink); }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hearts" id="hearts"></div>
+  <div class="hero-content">
+    <h1 id="hero-title">Gosto Muito de Você ❤️</h1>
+    <p id="hero-subtitle">Porque cada momento ao seu lado é especial</p>
+  </div>
+  <div class="scroll-hint">↓ role para ver mais</div>
+</div>
+
+<!-- PLAYER SPOTIFY-STYLE -->
+<section class="music-section">
+  <h2 class="section-title">Sua ou Nossa Música 🎵</h2>
+
+  <!-- capa / vídeo -->
+  <div class="sp-cover">
+    <video id="music-video" src="Ed Sheeran - Perfect.mp4" preload="auto" playsinline>
+      <track id="lyric-track" kind="subtitles" srclang="pt" label="Português" default />
+      Seu navegador não suporta vídeo HTML5.
+    </video>
+    <div id="subtitle-overlay"><span id="subtitle-text"></span></div>
+  </div>
+
+  <!-- título + like -->
+  <div class="sp-info">
+    <div class="sp-info-text">
+      <div class="sp-title" id="video-title">Perfect</div>
+      <div class="sp-artist" id="video-artist">Ed Sheeran</div>
+    </div>
+    <button class="sp-like" id="like-btn" title="Curtir">♡</button>
+  </div>
+
+  <!-- barra de progresso -->
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress-fill" id="progress-fill"></div>
+  </div>
+  <div class="time-row">
+    <span id="current-time">0:00</span>
+    <span id="total-time">0:00</span>
+  </div>
+
+  <!-- controles -->
+  <div class="sp-controls">
+    <button class="ctrl-btn" id="shuffle-btn" title="Aleatório">⇄</button>
+    <button class="ctrl-btn" id="prev-btn" title="Anterior">⏮</button>
+    <button class="ctrl-btn play-btn" id="play-btn" title="Play/Pause">▶</button>
+    <button class="ctrl-btn" id="next-btn" title="Próxima">⏭</button>
+    <button class="ctrl-btn" id="repeat-btn" title="Repetir">↻</button>
+  </div>
+
+  <!-- volume -->
+  <div class="sp-volume">
+    <span>🔈</span>
+    <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" />
+    <span>🔊</span>
+  </div>
+</section>
+
+<!-- MENSAGENS -->
+<section>
+  <h2 class="section-title">Mensagem para você 💌</h2>
+  <div id="messages-container"></div>
+</section>
+
+<footer>
+  Feito com <span>♥</span> só pra nós dois
+</footer>
+
+<script>
+  /* ── HEARTS ── */
+  const heartsEl = document.getElementById('hearts');
+  const heartChars = ['❤️','💕','💗','💓','💖','🌹','✨'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDelay = (Math.random() * 8) + 's';
+    h.style.animationDuration = (6 + Math.random() * 6) + 's';
+    h.style.fontSize = (.8 + Math.random() * 1.5) + 'rem';
+    heartsEl.appendChild(h);
+  }
+
+  /* ── COUNTER ── */
+  let startDate = null;
+  function updateCounter() {
+    if (!startDate) { return; }
+    const diff = Date.now() - startDate.getTime();
+    if (diff < 0) return;
+    const total_sec = Math.floor(diff / 1000);
+    const days  = Math.floor(total_sec / 86400);
+    const hours = Math.floor((total_sec % 86400) / 3600);
+    const mins  = Math.floor((total_sec % 3600) / 60);
+    const secs  = total_sec % 60;
+    document.getElementById('cnt-days').textContent  = days;
+    document.getElementById('cnt-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cnt-min').textContent   = String(mins).padStart(2,'0');
+    document.getElementById('cnt-sec').textContent   = String(secs).padStart(2,'0');
+  }
+  setInterval(updateCounter, 1000);
+
+  /* ── SETTINGS ── */
+  function toggleSettings() {
+    document.getElementById('settings-panel').classList.toggle('open');
+  }
+  function saveSettings() {
+    const title    = document.getElementById('s-title').value.trim();
+    const subtitle = document.getElementById('s-subtitle').value.trim();
+    const date     = document.getElementById('s-date').value;
+    const names    = document.getElementById('s-names').value.trim();
+
+    if (title)    document.getElementById('hero-title').textContent = title;
+    if (subtitle) document.getElementById('hero-subtitle').textContent = subtitle;
+    if (names)    document.querySelector('footer span').parentNode.innerHTML = 'Feito com <span style="color:var(--pink)">♥</span> só pra nós dois — ' + names;
+
+    if (date) {
+      startDate = new Date(date + 'T00:00:00');
+      const d = new Date(date);
+      document.getElementById('since-badge').textContent =
+        'JUNTOS DESDE ' + d.toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' }).toUpperCase();
+      updateCounter();
+    }
+
+    const songname = document.getElementById('s-songname').value.trim();
+    if (songname) document.getElementById('video-title').textContent = songname;
+
+    document.getElementById('settings-panel').classList.remove('open');
+    localStorage.setItem('coupleSettings', JSON.stringify({ title, subtitle, date, names, songname }));
+  }
+
+  /* ── LOAD SAVED SETTINGS ── */
+  (function loadSaved() {
+    const raw = localStorage.getItem('coupleSettings');
+    if (!raw) return;
+    const s = JSON.parse(raw);
+    if (s.title)    { document.getElementById('hero-title').textContent = s.title; document.getElementById('s-title').value = s.title; }
+    if (s.subtitle) { document.getElementById('hero-subtitle').textContent = s.subtitle; document.getElementById('s-subtitle').value = s.subtitle; }
+    if (s.date) {
+      document.getElementById('s-date').value = s.date;
+      startDate = new Date(s.date + 'T00:00:00');
+      const d = new Date(s.date);
+      document.getElementById('since-badge').textContent =
+        'JUNTOS DESDE ' + d.toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' }).toUpperCase();
+    }
+    if (s.names)    document.getElementById('s-names').value = s.names;
+    if (s.songname) { document.getElementById('s-songname').value = s.songname; document.getElementById('video-title').textContent = s.songname; }
+  })();
+
+  /* ── VIDEO PLAYER ── */
+  const vid = document.getElementById('music-video');
+  let repeatMode = false;
+  vid.volume = 0.8;
+
+  // Carrega legenda VTT via Blob URL (evita CORS em file://)
+  (function loadVTT() {
+    const vttContent = `WEBVTT
+
+00:00:02.800 --> 00:00:09.100
+Encontrei um amor para mim
+
+00:00:10.400 --> 00:00:16.500
+Querida, apenas mergulhe e siga minha liderança
+
+00:00:17.900 --> 00:00:24.500
+Bem, encontrei uma garota, linda e doce
+
+00:00:25.300 --> 00:00:31.900
+Oh, eu nunca soube que você era a pessoa esperando por mim
+
+00:00:32.000 --> 00:00:36.800
+Porque éramos apenas crianças quando nos apaixonamos
+
+00:00:36.900 --> 00:00:40.400
+Sem saber o que era
+
+00:00:40.500 --> 00:00:48.000
+Não vou te deixar escapar desta vez
+
+00:00:48.100 --> 00:00:55.650
+Mas querida, me beije devagar
+seu coração é tudo que possuo
+
+00:00:55.700 --> 00:01:02.200
+E em seus olhos você segura os meus
+
+00:01:02.300 --> 00:01:13.700
+Baby, estou dançando no escuro
+com você entre meus braços
+
+00:01:13.800 --> 00:01:20.700
+Descalços na grama, ouvindo nossa música favorita
+
+00:01:20.800 --> 00:01:27.750
+Quando você disse que estava uma bagunça
+eu sussurrei baixinho
+
+00:01:27.800 --> 00:01:35.400
+Mas você ouviu, querida, você está perfeita esta noite
+
+00:01:41.200 --> 00:01:48.700
+Bem, encontrei uma mulher, mais forte do que qualquer pessoa que conheço
+
+00:01:48.800 --> 00:01:56.300
+Ela compartilha meus sonhos
+espero que um dia eu compartilhe seu lar
+
+00:01:56.400 --> 00:02:04.400
+Encontrei um amor, para carregar mais do que apenas meus segredos
+
+00:02:04.400 --> 00:02:10.600
+Para carregar amor, para criar nossos próprios filhos
+
+00:02:10.700 --> 00:02:15.300
+Ainda somos jovens, mas estamos tão apaixonados
+
+00:02:15.300 --> 00:02:19.000
+Lutando contra tudo
+
+00:02:19.100 --> 00:02:26.600
+Sei que ficaremos bem desta vez
+
+00:02:26.700 --> 00:02:30.200
+Querida, apenas segure minha mão
+
+00:02:30.200 --> 00:02:34.200
+Seja minha garota, eu serei seu homem
+
+00:02:34.300 --> 00:02:40.700
+Vejo meu futuro em seus olhos
+
+00:02:40.800 --> 00:02:52.100
+Baby, estou dançando no escuro
+com você entre meus braços
+
+00:02:52.200 --> 00:02:59.200
+Descalços na grama, ouvindo nossa música favorita
+
+00:02:59.300 --> 00:03:05.150
+Quando te vi naquele vestido, tão linda
+
+00:03:05.200 --> 00:03:14.900
+Eu não mereço isso
+querida, você está perfeita esta noite
+
+00:03:26.400 --> 00:03:37.500
+Baby, estou dançando no escuro
+com você entre meus braços
+
+00:03:37.600 --> 00:03:44.600
+Descalços na grama, ouvindo nossa música favorita
+
+00:03:44.700 --> 00:03:48.200
+Tenho fé no que vejo
+
+00:03:48.300 --> 00:03:54.300
+Agora sei que conheci um anjo em pessoa
+
+00:03:54.400 --> 00:04:02.200
+E ela está perfeita, eu não mereço isso
+
+00:04:02.300 --> 00:04:07.700
+Você está perfeita esta noite`;
+
+    const blob = new Blob([vttContent], { type: 'text/vtt' });
+    const url  = URL.createObjectURL(blob);
+    const track = document.getElementById('lyric-track');
+    track.src  = url;
+    // 'hidden' carrega os cues mas não exibe a legenda nativa do browser
+    // O overlay JS abaixo cuida da exibição com estilo customizado
+    vid.addEventListener('loadedmetadata', () => {
+      if (vid.textTracks[0]) vid.textTracks[0].mode = 'hidden';
+    });
+
+    // Overlay JS: sincroniza span#subtitle-text com os cues da track
+    vid.textTracks[0] && vid.addEventListener('timeupdate', function() {
+      const t = vid.textTracks[0];
+      if (!t || !t.activeCues || !t.activeCues.length) {
+        document.getElementById('subtitle-text').textContent = '';
+        return;
+      }
+      document.getElementById('subtitle-text').textContent = t.activeCues[0].text;
+    });
+  })();
+
+  document.getElementById('play-btn').addEventListener('click', () => {
+    if (vid.paused) {
+      vid.play().catch(() => {});
+      document.getElementById('play-btn').textContent = '⏸';
+    } else {
+      vid.pause();
+      document.getElementById('play-btn').textContent = '▶';
+    }
+  });
+
+  vid.addEventListener('ended', () => {
+    if (repeatMode) { vid.currentTime = 0; vid.play(); }
+    else { document.getElementById('play-btn').textContent = '▶'; }
+  });
+
+  vid.addEventListener('timeupdate', () => {
+    if (!vid.duration) return;
+    const pct = (vid.currentTime / vid.duration) * 100;
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('current-time').textContent = fmt(vid.currentTime);
+    document.getElementById('total-time').textContent   = fmt(vid.duration);
+  });
+
+  document.getElementById('progress-bar').addEventListener('click', function(e) {
+    if (!vid.duration) return;
+    const rect = this.getBoundingClientRect();
+    vid.currentTime = ((e.clientX - rect.left) / rect.width) * vid.duration;
+  });
+
+  document.getElementById('volume').addEventListener('input', function() {
+    vid.volume = this.value;
+    vid.muted = false;
+  });
+
+  document.getElementById('repeat-btn').addEventListener('click', function() {
+    repeatMode = !repeatMode;
+    this.classList.toggle('active-ctrl', repeatMode);
+  });
+
+  let shuffleMode = false;
+  document.getElementById('shuffle-btn').addEventListener('click', function() {
+    shuffleMode = !shuffleMode;
+    this.classList.toggle('active-ctrl', shuffleMode);
+  });
+
+  document.getElementById('prev-btn').addEventListener('click', () => {
+    vid.currentTime = Math.max(0, vid.currentTime - 10);
+  });
+  document.getElementById('next-btn').addEventListener('click', () => {
+    vid.currentTime = Math.min(vid.duration || 0, vid.currentTime + 10);
+  });
+
+  let liked = false;
+  document.getElementById('like-btn').addEventListener('click', function() {
+    liked = !liked;
+    this.textContent = liked ? '♥' : '♡';
+  });
+
+  function fmt(sec) {
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ':' + String(s).padStart(2,'0');
+  }
+
+  /* ── LYRICS ── */
+  let lyricsData = [];
+  let currentLyricIdx = -1;
+  let lyricsOffset = 0; // segundos para adiantar(+) ou atrasar(-) a letra
+
+  function shiftOffset(delta) {
+    lyricsOffset += delta;
+    currentLyricIdx = -1;
+    localStorage.setItem('lyricsOffset', lyricsOffset);
+  }
+
+  function parseLyrics(raw) {
+    const result = [];
+    raw.split('\n').forEach(line => {
+      const m = line.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)/);
+      if (m) result.push({ time: parseInt(m[1]) * 60 + parseFloat(m[2]), text: m[3].trim() });
+    });
+    return result.sort((a, b) => a.time - b.time);
+  }
+
+  function renderLyrics() {
+    // legenda agora é sobreposta no vídeo, nada para renderizar aqui
+  }
+
+  function syncLyrics(time) {
+    if (!lyricsData.length) return;
+    const adjusted = time + lyricsOffset;
+    let idx = -1;
+    for (let i = 0; i < lyricsData.length; i++) {
+      if (lyricsData[i].time <= adjusted) idx = i;
+      else break;
+    }
+    if (idx === currentLyricIdx) return;
+    currentLyricIdx = idx;
+    const sub = document.getElementById('subtitle-text');
+    if (!sub) return;
+    sub.textContent = idx >= 0 ? lyricsData[idx].text : '';
+  }
+
+  function openLyricsEditor() {
+    const ta = document.getElementById('lyrics-textarea');
+    const modal = document.getElementById('lyrics-modal');
+    if (!ta || !modal) return;
+    const raw = lyricsData.map(l => {
+      const m = Math.floor(l.time / 60);
+      const s = String(Math.floor(l.time % 60)).padStart(2,'0');
+      return `[${String(m).padStart(2,'0')}:${s}] ${l.text}`;
+    }).join('\n');
+    ta.value = raw;
+    modal.classList.add('open');
+  }
+
+  function saveLyricsEditor() {
+    lyricsData = parseLyrics(document.getElementById('lyrics-textarea') ? document.getElementById('lyrics-textarea').value : '');
+    renderLyrics();
+    currentLyricIdx = -1;
+    localStorage.setItem('lyricsData', JSON.stringify(lyricsData));
+    const modal = document.getElementById('lyrics-modal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function closeLyricsEditor() {
+    const modal = document.getElementById('lyrics-modal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  // Close modal clicking outside
+  const lyricsModal = document.getElementById('lyrics-modal');
+  if (lyricsModal) lyricsModal.addEventListener('click', function(e) {
+    if (e.target === this) closeLyricsEditor();
+  });
+
+  // Letra: Perfect - Ed Sheeran (PT-BR)
+  const defaultLyrics = `[00:20] Ainda somos jovens, mas estamos muito apaixonados
+[00:23] Lutamos contra tudo e contra todos
+[00:27] Sei que ficaremos bem desta vez
+[00:31] Meu amor, segure a minha mão
+[00:35] Seja minha garota, e eu serei seu homem
+[00:39] Eu vejo o meu futuro no seu olhar
+[00:42] Meu amor, eu estou...
+[00:49] Dançando no escuro
+[00:54] Com você em meus braços
+[00:58] Desc alços na grama
+[01:05] Ouvindo a nossa música favorita
+[01:09] Quando te vi nesse vestido, tão linda
+[01:13] Eu não mereço tanto
+[01:19] Meu amor, você está perfeita
+[01:23] (Meu amor, ah)
+[01:27] Meu amor, eu estou...
+[01:31] Dançando no escuro
+[01:35] Com você em meus braços
+[01:38] Desc alços na grama
+[01:41] Ouvindo a nossa música favorita
+[01:45] Eu acredito no que eu vejo
+[01:48] Agora sei que conheci o anjo em pessoa
+[01:58] E ela é perfeita
+[02:02] Eu não mereço tanto
+[02:06] Você está perfeita hoje
+[02:07] Kuharap suatu hari nanti kita akan hidup bersama, oh
+[02:13] Telah kutemukan seorang kekasih
+[02:18] Untuk membawa tak hanya rahasiaku
+[02:21] Untuk membawa cinta dan membesarkan anak-anak kita
+[02:28] Kita masih begitu belia, tapi kita sungguh jatuh cinta
+[02:32] Menghadapi segala rintangan
+[02:36] Kita akan baik-baik saja kali ini
+[02:44] Sayang, genggam tanganku
+[02:47] Jadilah wanitaku, aku akan menjadi lelakimu
+[02:51] Kulihat masa depanku di matamu
+[02:58] Sayang, aku...
+[03:02] Menari di kegelapan
+[03:05] Denganmu dalam pelukanku
+[03:09] Tanpa alas kaki di rerumputan
+[03:13] Mendengarkan lagu favorit kita
+[03:16] Saat kulihat kau memakai gaunmu terlihat begitu anggun
+[03:22] Aku tak layak mendapatkannya
+[03:26] Sayang, kau terlihat sempurna malam ini
+[03:36] (Sayang, oh)
+[03:43] Sayang, aku...
+[03:47] Menari di kegelapan
+[03:51] Denganmu dalam pelukanku
+[03:55] Tanpa alas kaki di rerumputan
+[03:59] Mendengarkan lagu favorit kita
+[04:02] Aku percaya dengan yang kulihat
+[04:05] Aku telah bertemu bidadari dalam wujud manusia
+[04:12] Dia terlihat begitu sempurna
+[04:15] Aku tak layak mendapatkannya
+[04:20] Kau terlihat sempurna malam ini`;
+
+  // Load saved lyrics or use default
+  (function() {
+    try {
+      const raw = localStorage.getItem('lyricsData');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length > 0 && typeof parsed[0].time === 'number') {
+          lyricsData = parsed;
+        } else {
+          throw new Error('invalid format');
+        }
+      } else {
+        lyricsData = parseLyrics(defaultLyrics);
+      }
+    } catch(e) {
+      localStorage.removeItem('lyricsData');
+      lyricsData = parseLyrics(defaultLyrics);
+    }
+    // restaura offset salvo
+    try {
+      const savedOffset = localStorage.getItem('lyricsOffset');
+      lyricsOffset = savedOffset !== null ? parseFloat(savedOffset) : 0;
+      if (isNaN(lyricsOffset)) lyricsOffset = 0;
+    } catch(e) { lyricsOffset = 0; }
+  })();
+
+  /* ── MESSAGES ── */
+  const defaultMessages = [
+    { text: 'Eu tava pensando aqui e senti vontade de te falar uma coisa… gosto muito de você. De verdade. Cada dia que a gente conversa, parece que isso só aumenta, sabe? É meio estranho até explicar, mas ao mesmo tempo é muito bom.\n\nVocê é uma pessoa muito especial pra mim. Seu jeito, as nossas conversas, tudo… acaba deixando meu dia mais leve. Eu realmente valorizo muito isso que a gente tem.\n\nSó queria que você soubesse disso ❤️', author: 'Com carinho 🌹' },
+  ];
+
+  function addMessageCard(text = '', author = '') {
+    const container = document.getElementById('messages-container');
+    const card = document.createElement('div');
+    card.className = 'message-card';
+    card.innerHTML = `
+      <textarea class="editable-text" readonly style="overflow:hidden;resize:none;">${text}</textarea>
+      <div class="author"><span style="color:var(--pink);font-style:italic;font-family:'Poppins',sans-serif;font-size:.85rem;">${author}</span></div>
+    `;
+    container.appendChild(card);
+    // auto-altura para não precisar scrollar
+    const ta = card.querySelector('textarea');
+    ta.style.height = ta.scrollHeight + 'px';
+  }
+
+  function toggleEdit(btn) {
+    const card = btn.closest('.message-card');
+    const ta = card.querySelector('textarea');
+    const authorInput = card.querySelector('.author input');
+    const editing = ta.readOnly;
+    ta.readOnly = !editing;
+    authorInput.readOnly = !editing;
+    if (editing) { ta.focus(); btn.textContent = '✓ salvar'; }
+    else { btn.textContent = '✏️ editar'; }
+  }
+
+  defaultMessages.forEach(m => addMessageCard(m.text, m.author));
+
+  /* ── GALLERY ── */
+  document.getElementById('photo-upload').addEventListener('change', function(e) {
+    Array.from(e.target.files).forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => addPhoto(ev.target.result);
+      reader.readAsDataURL(file);
+    });
+    this.value = '';
+  });
+
+  function addPhoto(src) {
+    const gallery = document.getElementById('gallery');
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `
+      <img src="${src}" alt="foto" onclick="openLightbox('${src}')" />
+      <button class="remove-photo" onclick="this.closest('.gallery-item').remove()" title="Remover">✕</button>
+    `;
+    gallery.appendChild(item);
+  }
+
+  /* ── LIGHTBOX ── */
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+</script>
+</body>
+</html>
