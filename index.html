@@ -66,6 +66,7 @@
       font-family: 'Playfair Display', serif;
       font-size: clamp(2.5rem, 7vw, 5rem);
       background: linear-gradient(135deg, #ff6b9d, #ffb347);
+      background-clip: text;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       line-height: 1.2;
@@ -689,7 +690,7 @@
 
   <!-- capa / vídeo -->
   <div class="sp-cover">
-    <video id="music-video" src="Ed Sheeran - Perfect.mp4" preload="auto" playsinline>
+    <video id="music-video" src="Ed Sheeran - Perfect.mp4" data-audio-fallback="Ed Sheeran - Perfect.mp3" preload="auto" playsinline>
       <track id="lyric-track" kind="subtitles" srclang="pt" label="Português" default />
       Seu navegador não suporta vídeo HTML5.
     </video>
@@ -823,8 +824,25 @@
 
   /* ── VIDEO PLAYER ── */
   const vid = document.getElementById('music-video');
+  const subtitleText = document.getElementById('subtitle-text');
   let repeatMode = false;
   vid.volume = 0.8;
+
+  function applyAudioFallback() {
+    if (!vid || vid.dataset.fallbackApplied === 'true') return;
+    const audioFallback = vid.dataset.audioFallback;
+    if (!audioFallback) return;
+    vid.dataset.fallbackApplied = 'true';
+    vid.src = audioFallback;
+    vid.load();
+    if (subtitleText) {
+      subtitleText.textContent = 'Reproduzindo versao em audio';
+    }
+  }
+
+  vid.addEventListener('error', () => {
+    applyAudioFallback();
+  });
 
   // Carrega legenda VTT via Blob URL (evita CORS em file://)
   (function loadVTT() {
@@ -950,10 +968,10 @@ Você está perfeita esta noite`;
     vid.textTracks[0] && vid.addEventListener('timeupdate', function() {
       const t = vid.textTracks[0];
       if (!t || !t.activeCues || !t.activeCues.length) {
-        document.getElementById('subtitle-text').textContent = '';
+        if (subtitleText) subtitleText.textContent = '';
         return;
       }
-      document.getElementById('subtitle-text').textContent = t.activeCues[0].text;
+      if (subtitleText) subtitleText.textContent = t.activeCues[0].text;
     });
   })();
 
@@ -1178,6 +1196,10 @@ Você está perfeita esta noite`;
   /* ── MESSAGES ── */
   const defaultMessages = [
     { text: 'Eu tava pensando aqui e senti vontade de te falar uma coisa… gosto muito de você. De verdade. Cada dia que a gente conversa, parece que isso só aumenta, sabe? É meio estranho até explicar, mas ao mesmo tempo é muito bom.\n\nVocê é uma pessoa muito especial pra mim. Seu jeito, as nossas conversas, tudo… acaba deixando meu dia mais leve. Eu realmente valorizo muito isso que a gente tem.\n\nSó queria que você soubesse disso ❤️', author: 'Com carinho 🌹' },
+    { text: 'Eu não sei exatamente em que momento isso aconteceu. mas você acabou se tornando uma das pessoas mais importantes para mim. Conversar com você virou aquela parte que eu sempre espero, porque tudo parece ficar melhor quando você tá por perto.\n\nE quanto mais eu te conheço, mais eu admiro seu jeito, sua energia, as coisas simples que fazem você ser você.Você é muito especial pra mim, de verdade.\n\nSó queria abrir meu coração e te contar isso ❤️', author: 'Com carinho 🌹' },
+    { text: 'Tem coisas que a gente sente e simplesmente não consegue guardar.\n\nE eu sinto que precisava te dizer o quanto você se tornou importante pra mim.\n\nCada conversa nossa me faz sorrir de um jeito diferente. Você tem um jeito leve, bonito e único que acabou conquistando um espaço enorme em mim sem eu nem perceber. Eu gosto muito de você, muito mesmo.\n\nE sinceramente, a melhor parte do meu dia é quando a gente conversa ❤️', author: 'Com carinho 🌹' },
+    { text: 'Às vezes eu paro pra pensar em como alguém consegue mudar tanto o clima do meu dia só existindo… e aí eu lembro de você.\n\nVocê entrou na minha vida de um jeito tão natural, mas acabou se tornando alguém que eu penso mais do que imaginava. Suas mensagens, seu jeito de falar, até as pequenas coisas sobre você ficaram especiais pra mim.\n\nO mais estranho é que não parece algo forçado ou passageiro. Quanto mais o tempo passa, mais eu gosto da sua companhia, mais vontade eu tenho de continuar te conhecendo.', author: 'Com carinho 🌹' },
+    { text: 'Eu queria conseguir explicar exatamente o que você faz comigo, mas acho que nem eu entendo direito ainda.\n\nSó sei que, desde que você apareceu, meus dias ficaram diferentes. Mais leves, mais felizes… mais sinceros.\n\nTem algo no seu jeito que me prende sem esforço. E eu adoro isso. Adoro nossas conversas, os momentos aleatórios, até quando a gente fala besteira sem sentido.\n\nVocê virou alguém que eu faço questão de ter por perto.\nE quanto mais eu te conheço, mais eu percebo que esse sentimento só cresce.\n\nEntão fica sabendo: você é muito especial pra mim, e eu gosto de você de um jeito que é difícil colocar em palavras ❤️', author: 'Com carinho 🌹' },
   ];
 
   function addMessageCard(text = '', author = '') {
@@ -1208,14 +1230,17 @@ Você está perfeita esta noite`;
   defaultMessages.forEach(m => addMessageCard(m.text, m.author));
 
   /* ── GALLERY ── */
-  document.getElementById('photo-upload').addEventListener('change', function(e) {
-    Array.from(e.target.files).forEach(file => {
-      const reader = new FileReader();
-      reader.onload = ev => addPhoto(ev.target.result);
-      reader.readAsDataURL(file);
+  const photoUploadInput = document.getElementById('photo-upload');
+  if (photoUploadInput) {
+    photoUploadInput.addEventListener('change', function(e) {
+      Array.from(e.target.files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => addPhoto(ev.target.result);
+        reader.readAsDataURL(file);
+      });
+      this.value = '';
     });
-    this.value = '';
-  });
+  }
 
   function addPhoto(src) {
     const gallery = document.getElementById('gallery');
@@ -1230,15 +1255,23 @@ Você está perfeita esta noite`;
 
   /* ── LIGHTBOX ── */
   function openLightbox(src) {
-    document.getElementById('lightbox-img').src = src;
-    document.getElementById('lightbox').classList.add('open');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightbox = document.getElementById('lightbox');
+    if (!lightboxImg || !lightbox) return;
+    lightboxImg.src = src;
+    lightbox.classList.add('open');
   }
   function closeLightbox() {
-    document.getElementById('lightbox').classList.remove('open');
+    const lightbox = document.getElementById('lightbox');
+    if (!lightbox) return;
+    lightbox.classList.remove('open');
   }
-  document.getElementById('lightbox').addEventListener('click', function(e) {
-    if (e.target === this) closeLightbox();
-  });
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox) {
+    lightbox.addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+  }
 </script>
 </body>
 </html>
